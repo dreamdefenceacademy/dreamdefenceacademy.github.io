@@ -139,6 +139,7 @@
       }
     }
   </style>
+
 </head>
 
 <body>
@@ -160,6 +161,17 @@
       </footer>
     </section>
   </main>
+  <script>
+    window.addEventListener("load", () => {
+      const brochureButton = document.querySelector(".view-button");
+      if (!brochureButton) return;
+
+      // 1.5 seconds (1500ms) tarvata logo chupinchi PDF open chestundi
+      setTimeout(() => {
+        window.location.href = brochureButton.href;
+      }, 1500);
+    });
+  </script>
 </body>
 
 </html>
