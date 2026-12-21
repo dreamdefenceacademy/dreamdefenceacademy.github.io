@@ -40,11 +40,19 @@
     }
 
     .brand {
-      color: #8b252b;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .brand img {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
 
     h1 {
@@ -143,7 +151,7 @@
     <section class="content">
 
       <div class="brand">
-        <img src="./book/dream-logo.png" alt="college logo">
+        <img src="./book/dream-logo.png" alt="Dream Defence Academy logo">
       </div>
 
       <h1>DREAM DEFENCE ACADEMY</h1>
@@ -152,7 +160,7 @@
 
 
       <a href="./book/book-final.pdf" class="view-button" target="_blank" rel="noopener noreferrer">
-        VIEW BROCHURE
+        OPEN BROCHURE
         <span aria-hidden="true">↗</span>
       </a>
 
