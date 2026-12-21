@@ -4,8 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090b">
-  <title>Dream Defence Academy | Brochure</title>
+
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Dream Defence Academy | Official Brochure</title>
 
   <style>
     * {
@@ -14,39 +16,141 @@
       box-sizing: border-box;
     }
 
-    html,
     body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #09090b;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: #ffffff;
       font-family: Arial, sans-serif;
+      color: #09090b;
     }
 
-    .pdf-viewer {
-      width: 100%;
-      height: 100dvh;
+    .page {
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
 
-    .pdf-viewer iframe {
+    .content {
       width: 100%;
-      height: 100%;
-      flex: 1;
-      border: none;
-      display: block;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    .brand {
+      color: #8b252b;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: #09090b;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      max-width: 390px;
+      margin: 0 auto 38px;
+      color: #71717a;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .view-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 340px;
+      min-height: 68px;
+      margin: 0 auto;
+      padding: 18px 28px;
+
+      background: #172554;
+      color: #ffffff;
+
+      border: 1px solid #172554;
+      border-radius: 10px;
+
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+
+      transition:
+        background 200ms ease,
+        transform 200ms ease;
+    }
+
+    .view-button:hover {
+      background: #1e40af;
+      transform: translateY(-2px);
+    }
+
+    .view-button:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 4px;
+    }
+
+    .footer {
+      margin-top: 48px;
+      color: #a1a1aa;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        max-width: 100%;
+      }
+
+      .view-button {
+        max-width: 100%;
+        min-height: 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-button {
+        transition: none;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <main class="page">
 
-  <main class="pdf-viewer">
+    <section class="content">
 
-    <iframe src="./book/book-final.pdf" title="Dream Defence Academy PDF Brochure" loading="eager"
-      allow="fullscreen">open </iframe>
+      <div class="brand">
+        <img src="./book/dream-logo.png" alt="college logo">
+      </div>
+
+      <h1>DREAM DEFENCE ACADEMY</h1>
+
+
+
+
+      <a href="./book/book-final.pdf" class="view-button" target="_blank" rel="noopener noreferrer">
+        VIEW BROCHURE
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <footer class="footer">
+        © Dream Defence Academy
+      </footer>
+
+    </section>
 
   </main>
 
