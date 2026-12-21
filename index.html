@@ -126,8 +126,18 @@
   </style>
 </head>
 
-<body>
 
+<body>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const brochureButton = document.querySelector(".view-button");
+
+      if (!brochureButton) return;
+
+      // Automatically open the PDF when the landing page loads.
+      window.location.replace(brochureButton.href);
+    });
+  </script>
   <main class="page">
 
     <section class="content">
