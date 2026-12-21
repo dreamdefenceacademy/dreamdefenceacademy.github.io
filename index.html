@@ -20,6 +20,7 @@
       background: #ffffff;
       font-family: Arial, sans-serif;
       color: #09090b;
+      overflow: hidden;
     }
 
     .page {
@@ -40,12 +41,16 @@
       align-items: center;
     }
 
+    /* Logo Fade-in & Gentle Pulse */
     .brand {
       width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 8px 0 20px;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: popIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .brand img {
@@ -57,15 +62,52 @@
       display: block;
     }
 
+    /* Heading Slide-up */
     h1 {
       font-size: clamp(24px, 6.5vw, 40px);
       font-weight: 700;
       letter-spacing: -1px;
       line-height: 1.2;
       color: #09090b;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: slideUp 0.6s ease 0.2s forwards;
     }
 
+    /* Loading Bar Container */
+    .loader-wrap {
+      width: 100%;
+      max-width: 260px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: slideUp 0.5s ease 0.35s forwards;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 5px;
+      background: #e4e4e7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #172554, #0284c7);
+      border-radius: 999px;
+      animation: fillBar 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+    }
+
+    .loader-text {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #71717a;
+      letter-spacing: 0.3px;
+    }
+
+    /* Fallback Button */
     .view-button {
       display: flex;
       align-items: center;
@@ -73,17 +115,20 @@
       gap: 10px;
       width: 100%;
       max-width: 340px;
-      min-height: 60px;
+      min-height: 58px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       background: #172554;
       color: #ffffff;
       border: 1px solid #172554;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-decoration: none;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: slideUp 0.5s ease 0.45s forwards;
       transition: background 200ms ease, transform 200ms ease;
     }
 
@@ -98,10 +143,39 @@
     }
 
     .footer {
-      margin-top: 40px;
+      margin-top: 36px;
       color: #a1a1aa;
       font-size: 12px;
       letter-spacing: 0.5px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease 0.6s forwards;
+    }
+
+    /* Keyframes */
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fillBar {
+      to {
+        width: 100%;
+      }
     }
 
     @media (max-width: 480px) {
@@ -119,27 +193,43 @@
       }
 
       h1 {
+        margin-bottom: 20px;
+      }
+
+      .loader-wrap {
+        max-width: 220px;
         margin-bottom: 24px;
       }
 
       .view-button {
         max-width: 100%;
-        min-height: 56px;
+        min-height: 54px;
         font-size: 15px;
       }
 
       .footer {
-        margin-top: 32px;
+        margin-top: 28px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .view-button {
-        transition: none;
+
+      .brand,
+      h1,
+      .loader-wrap,
+      .view-button,
+      .footer,
+      .loader-bar {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .loader-bar {
+        width: 100%;
       }
     }
   </style>
-
 </head>
 
 <body>
@@ -151,7 +241,16 @@
 
       <h1>DREAM DEFENCE ACADEMY</h1>
 
-      <a href="./book/book-final.pdf" class="view-button" target="_blank" rel="noopener noreferrer">
+      <!-- Loading Progress Animation -->
+      <div class="loader-wrap" aria-live="polite">
+        <div class="loader-track">
+          <div class="loader-bar"></div>
+        </div>
+        <p class="loader-text">Opening official brochure...</p>
+      </div>
+
+      <!-- Manual fallback button -->
+      <a href="./book/book-final.pdf" class="view-button">
         OPEN BROCHURE
         <span aria-hidden="true">↗</span>
       </a>
@@ -161,15 +260,16 @@
       </footer>
     </section>
   </main>
+
   <script>
-    window.addEventListener("load", () => {
+    document.addEventListener("DOMContentLoaded", () => {
       const brochureButton = document.querySelector(".view-button");
       if (!brochureButton) return;
 
-      // 1.5 seconds (1500ms) tarvata logo chupinchi PDF open chestundi
+      // Loading bar complete ayyaka (1.7s) automatic ga PDF open chestundi
       setTimeout(() => {
-        window.location.href = brochureButton.href;
-      }, 1500);
+        window.location.replace(brochureButton.href);
+      }, 1700);
     });
   </script>
 </body>
